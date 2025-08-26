@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPS Holdings — Online Banking</title>
+  <style>
+    :root{
+      --bg:#1a1a1a;          /* dark background */
+      --panel:#2b2b2b;       /* panel dark */
+      --muted:#3a3a3a;       /* muted dark */
+      --text:#fdfdfd;        /* cream text */
+      --sub:#d4af37;         /* gold */
+      --brand:#d4af37;       /* gold */
+      --brand-2:#f5deb3;     /* cream */
+      --danger:#ef4444;      /* red-500 */
+      --warn:#f59e0b;        /* amber-500 */
+      --ring:rgba(212,175,55,.35);
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      background:linear-gradient(180deg, #141414, var(--bg));
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 16px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(6px);
+      background:rgba(26,26,26,.6); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+    .logo{width:34px; height:34px; border-radius:10px; background:conic-gradient(from 210deg, var(--brand), var(--brand-2)); box-shadow:0 6px 18px rgba(212,175,55,.45)}
+    .nav a{opacity:.9}
+    .nav .links{display:flex; gap:18px; align-items:center}
+    .btn{padding:10px 14px; border-radius:12px; background:var(--brand); color:#000; font-weight:700; box-shadow:0 8px 18px var(--ring); border:1px solid rgba(0,0,0,.15)}
+    .btn:hover{filter:brightness(1.05)}
+
+    /* Hero */
+    .hero{padding:58px 0 34px}
+    .hero-inner{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .kicker{color:var(--brand-2); font-weight:700; letter-spacing:.4px; text-transform:uppercase; font-size:12px}
+    h1{margin:.2em 0 .3em; font-size:42px; line-height:1.1}
+    .lead{color:var(--sub); font-size:16px}
+    .hero-card{background:linear-gradient(180deg, #1f1f1f, #222); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .account-badges{display:flex; gap:10px; margin:14px 0}
+    .badge{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); padding:6px 10px; border-radius:999px; font-size:12px}
+
+    /* Auth card */
+    .auth{background:linear-gradient(180deg, #1f1f1f, #222); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .auth h3{margin:4px 0 10px}
+    label{display:block; font-size:13px; color:var(--sub); margin:10px 0 6px}
+    input, select{width:100%; padding:12px 12px; border-radius:12px; background:#0b0b0b; color:var(--text); border:1px solid rgba(255,255,255,.08); outline:none}
+    input:focus, select:focus{border-color:var(--brand); box-shadow:0 0 0 4px var(--ring)}
+
+    /* Features */
+    .features{padding:10px 0 28px}
+    .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .card{background:linear-gradient(180deg, #1f1f1f, #222); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .card h4{margin:0 0 8px}
+    .meta{color:var(--sub); font-size:13px}
+
+    /* Dashboard */
+    .dashboard{padding:18px 0 50px}
+    .dash-grid{display:grid; grid-template-columns:1fr 320px; gap:16px}
+    .panel{background:linear-gradient(180deg, #1f1f1f, #222); border:1px solid rgba(255,255,255,.07); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+    .panel h3{margin:0 0 10px}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .pill{background:rgba(255,255,255,.06); padding:6px 10px; border-radius:999px; font-size:12px}
+    .amount{font-size:34px; font-weight:800; letter-spacing:.5px; margin:4px 0}
+
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:12px}
+    thead th{font-size:12px; text-align:left; color:var(--sub); border-bottom:1px solid rgba(255,255,255,.08); padding:10px}
+    tbody td{padding:12px 10px; border-bottom:1px solid rgba(255,255,255,.05); font-size:14px}
+    tbody tr:last-child td{border-bottom:none}
+    .status{font-size:12px}
+    .status.ok{color:var(--brand-2)}
+    .status.warn{color:var(--warn)}
+    .status.bad{color:var(--danger)}
+
+    .aside .action{display:grid; gap:10px}
+    .aside .action button{padding:12px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:rgba(255,255,255,.04); color:var(--text); font-weight:700; cursor:pointer}
+    .aside .action button:hover{border-color:var(--brand)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08); color:var(--sub); padding:18px 0 34px; text-align:center}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-inner{grid-template-columns:1fr}
+      .dash-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2, 1fr)}
+      .nav .links{display:none}
+    }
+    @media (max-width: 560px){
+      h1{font-size:32px}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <a href="#">GPS Holdings</a>
+      </div>
+      <nav class="links" aria-label="Site Links">
+        <a href="#features">Features</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#help">Help</a>
+        <a class="btn" href="#login">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="kicker">Modern online banking</p>
+        <h1>Banking with GPS Holdings — The bank of the Redeemed </h1>
+        <p class="lead">Open an account in minutes, track spending, and move money with confidence. No clutter. No hidden fees.</p>
+        <div class="account-badges" aria-label="Badges">
+          <span class="badge">Free transfers</span>
+          <span class="badge">24/7 support</span>
+          <span class="badge">Bank-grade security</span>
+        </div>
+        <a href="#login" class="btn" aria-label="Get started by signing in">Get started</a>
+      </div>
+
+      <!-- Quick account summary card -->
+      <div class="hero-card" aria-labelledby="account-summary-heading">
+        <h3 id="account-summary-heading" style="margin:0 0 10px">Account Snapshot</h3>
+        <div class="row">
+          <span class="pill">Checking • • 3891</span>
+          <span class="pill">Updated just now</span>
+        </div>
+        <div class="amount">₦ 1,245,500.32</div>
+        <p class="meta">Available balance</p>
+        <div class="row" style="margin-top:10px">
+          <span class="badge">+ ₦ 250,000 this month</span>
+          <span class="badge">− ₦ 180,200 spent</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container grid">
+      <article class="card" aria-label="Instant Transfers">
+        <h4>Instant Transfers</h4>
+        <p class="meta">Send and receive money instantly to any bank with zero fees on local transfers.</p>
+      </article>
+      <article class="card" aria-label="Smart Insights">
+        <h4>Smart Insights</h4>
+        <p class="meta">Automatic categorization helps you understand where your money goes.</p>
+      </article>
+      <article class="card" aria-label="Virtual Cards">
+        <h4>Virtual Cards</h4>
+        <p class="meta">Create disposable cards for safer online shopping and subscriptions.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Dashboard (static mock) -->
+  <section class="dashboard" id="dashboard">
+    <div class="container dash-grid">
+      <div class="panel" aria-labelledby="balance-heading">
+        <h3 id="balance-heading">Your Accounts</h3>
+        <div class="row">
+          <span class="pill">Primary Checking</span>
+          <span class="pill">Savings</span>
+          <span class="pill">Dollar Card</span>
+        </div>
+        <div class="amount">₦ 1,245,500.32</div>
+        <p class="meta">Total available • Updated today</p>
+
+        <h3 style="margin-top:18px">Recent Transactions</h3>
+        <div style="overflow-x:auto">
+          <table aria-label="Recent transactions">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aug 24, 2025</td>
+                <td>POS • Shoprite Ikeja</td>
+                <td>Groceries</td>
+                <td>− ₦ 24,990.00</td>
+                <td class="status ok">Completed</td>
+              </tr>
+              <tr>
+                <td>Aug 23, 2025</td>
+                <td>Transfer • A. Balogun</td>
+                <td>Transfer</td>
+                <td>− ₦ 120,000.00</td>
+                <td class="status ok">Completed</td>
+              </tr>
+              <tr>
+                <td>Aug 22, 2025</td>
+                <td>Salary • GPS Holdings</td>
+                <td>Income</td>
+                <td>+ ₦ 650,000.00</td>
+                <td class="status warn">Pending</td>
+              </tr>
+              <tr>
+                <td>Aug 19, 2025</td>
+                <td>Netflix Subscription</td>
+                <td>Entertainment</td>
+                <td>− ₦ 5,400.00</td>
+                <td class="status ok">Completed</td>
+              </tr>
+              <tr>
+                <td>Aug 17, 2025</td>
+                <td>ATM Withdrawal</td>
+                <td>Cash</td>
+                <td>− ₦ 40,000.00</td>
+                <td class="status bad">Failed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel aside" id="login" aria-label="Quick actions and sign in">
+        <h3>Quick Actions</h3>
+        <div class="action" role="group" aria-label="Money actions">
+          <button type="button">Send Money</button>
+          <button type="button">Add Money</button>
+          <button type="button">Create Virtual Card</button>
+        </div>
+
+        <div class="auth" style="margin-top:16px">
+          <h3>Sign in</h3>
+          <form onsubmit="event.preventDefault(); alert('This is a static demo. Hook this up to your backend.');">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="••••••••" required>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px">
+              <a href="#" class="meta">Forgot password?</a>
+              <button class="btn" type="submit">Sign in</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="help">
+    <div class="container">
+      <p>© <span id="year"></span> GPS Holdings. For demo purposes only.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
